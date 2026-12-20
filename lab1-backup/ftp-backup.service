@@ -1,0 +1,17 @@
+[Unit]
+Description=FTP Backup Service — архивация каталога и загрузка на FTP
+Documentation=man:tar(1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ivanov
+Group=ivanov
+EnvironmentFile=/home/ivanov/.ftp_credentials
+ExecStart=/home/ivanov/scripts/ftp_backup.sh /home/ivanov/data 192.168.1.0/24
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

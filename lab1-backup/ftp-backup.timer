@@ -1,0 +1,12 @@
+[Unit]
+Description=Периодический FTP-бэкап (каждые 10 минут)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+RandomizedDelaySec=45s
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

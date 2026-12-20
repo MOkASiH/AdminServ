@@ -1,0 +1,187 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "title": "Создание процессов (forks/с)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "uid": "prom-lab3-ds" },
+      "targets": [
+        {
+          "expr": "rate(kernel_process_forks_total[1m])",
+          "legendFormat": "forks/sec"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "unit": "ops"
+        }
+      }
+    },
+    {
+      "title": "Переключения контекста (в секунду)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "uid": "prom-lab3-ds" },
+      "targets": [
+        {
+          "expr": "rate(kernel_context_switches_total[1m])",
+          "legendFormat": "ctx_switches/sec"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "unit": "ops"
+        }
+      }
+    },
+    {
+      "title": "Дисковый ввод-вывод (байт/с)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "uid": "prom-lab3-ds" },
+      "targets": [
+        {
+          "expr": "rate(kernel_disk_bytes_total{direction=\"read\"}[1m])",
+          "legendFormat": "read"
+        },
+        {
+          "expr": "rate(kernel_disk_bytes_total{direction=\"write\"}[1m])",
+          "legendFormat": "write"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "unit": "Bps"
+        }
+      }
+    },
+    {
+      "title": "VFS: чтение/запись (байт/с)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "uid": "prom-lab3-ds" },
+      "targets": [
+        {
+          "expr": "rate(kernel_vfs_bytes_total{operation=\"read\"}[1m])",
+          "legendFormat": "vfs_read"
+        },
+        {
+          "expr": "rate(kernel_vfs_bytes_total{operation=\"write\"}[1m])",
+          "legendFormat": "vfs_write"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "unit": "Bps"
+        }
+      }
+    },
+    {
+      "title": "Новые TCP-соединения (в секунду)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 16 },
+      "datasource": { "uid": "prom-lab3-ds" },
+      "targets": [
+        {
+          "expr": "rate(kernel_tcp_established_total[1m])",
+          "legendFormat": "new_connections/sec"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "unit": "ops"
+        }
+      }
+    },
+    {
+      "title": "Сетевые пакеты (в секунду)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 16 },
+      "datasource": { "uid": "prom-lab3-ds" },
+      "targets": [
+        {
+          "expr": "rate(kernel_net_packets_total{direction=\"rx\"}[1m])",
+          "legendFormat": "rx packets/sec"
+        },
+        {
+          "expr": "rate(kernel_net_packets_total{direction=\"tx\"}[1m])",
+          "legendFormat": "tx packets/sec"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "unit": "pps"
+        }
+      }
+    },
+    {
+      "title": "Итого: процессов создано",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 16 },
+      "datasource": { "uid": "prom-lab3-ds" },
+      "targets": [
+        {
+          "expr": "kernel_process_forks_total",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "Итого: TCP-соединений",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 16 },
+      "datasource": { "uid": "prom-lab3-ds" },
+      "targets": [
+        {
+          "expr": "kernel_tcp_established_total",
+          "legendFormat": ""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "tags": ["ebpf", "kernel", "lab3"],
+  "templating": { "list": [] },
+  "time": { "from": "now-15m", "to": "now" },
+  "title": "ЛР №3 — eBPF мониторинг ядра",
+  "uid": "lab3-kernel-monitor",
+  "version": 1
+}
